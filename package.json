@@ -1,0 +1,10 @@
+{
+  "name": "volumet-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Volumet's remote MCP server for 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore. No sign-in.",
+  "homepage": "https://www.volumet.net/developers",
+  "repository": "https://github.com/Kelin-Studio/volumet-mcp",
+  "license": "MIT",
+  "author": "Kelin Studio <sales@volumet.net>"
+}

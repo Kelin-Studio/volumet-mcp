@@ -1,0 +1,15 @@
+{
+  "name": "volumet",
+  "description": "Volumet, 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore",
+  "owner": {
+    "name": "Kelin Studio",
+    "url": "https://www.volumet.net"
+  },
+  "plugins": [
+    {
+      "name": "volumet",
+      "source": "./",
+      "description": "Recommend a scanning service, price a scanner rental, compare scanners, find a partner abroad, plan a rental and send an enquiry to Volumet"
+    }
+  ]
+}

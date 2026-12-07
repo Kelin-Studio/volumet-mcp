@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Volumet",
+      "description": "3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore: scan briefs, LOD guidance, CORENET X and IFC-SG, and the rental decision.",
+      "skills": [
+        "volumet-scan-brief",
+        "scan-to-bim-lod-guide",
+        "corenet-x-ifc-sg-checklist",
+        "rental-decision-guide"
+      ]
+    }
+  ]
+}

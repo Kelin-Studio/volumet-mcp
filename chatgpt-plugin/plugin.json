@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "volumet",
+  "version": "1.0.0",
+  "description": "Volumet 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore: recommend a service, price a rental, compare scanners, find a partner abroad, send an enquiry.",
+  "author": {
+    "name": "Kelin Studio",
+    "email": "sales@volumet.net",
+    "url": "https://www.volumet.net"
+  },
+  "homepage": "https://www.volumet.net/developers",
+  "keywords": ["3d scanning", "lidar", "scan-to-bim", "bim", "point cloud", "corenet x", "singapore", "scanner rental"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Volumet",
+        "shortDescription": "3D scanning, Scan-to-BIM and scanner rental",
+        "longDescription": "Volumet does 3D laser scanning, as-built drawings, Scan-to-BIM models, digital twins and virtual tours in Singapore, and rents LiDAR scanners (Lixel K2, BLK360, Matterport Pro3 and more).\n\nAsk ChatGPT which service a project needs and Volumet answers from its own price list: what is delivered, the published starting price, what Volumet needs to write a quote and the Singapore context such as CORENET X. Ask for a scanner rental and it returns a priced breakdown in SGD excluding GST, a scanner comparison or a pre-rental checklist. For projects outside Singapore it finds a partner in Volumet's network.\n\nExamples:\n- \"Which service do I need to scan and model a shophouse for renovation drawings?\"\n- \"What does a week of Lixel K2 rental with delivery cost?\"\n- \"Compare the Lixel K2 and the Leica BLK360.\"\n\nPrices are published starting prices and indicative rental totals, not quotes. When you ask it to, the app emails your enquiry to the Volumet team, who reply by email within one working day. It never books, reserves or charges anything.",
+        "developerName": "Kelin Studio",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://www.volumet.net",
+        "supportURL": "https://www.volumet.net/contact",
+        "privacyPolicyURL": "https://www.volumet.net/privacy",
+        "termsOfServiceURL": "https://www.volumet.net/terms",
+        "defaultPrompt": [
+          "Which service do I need to scan and model a shophouse for renovation drawings?",
+          "What does a week of Lixel K2 rental with delivery cost?",
+          "Compare the Lixel K2 and the Leica BLK360"
+        ],
+        "brandColor": "#0067FF",
+        "brandColorDark": "#4D94FF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png",
+        "screenshots": []
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Pick the service for a renovation survey",
+              "prompt": "Which service do I need to scan and model a three-storey shophouse in Singapore for renovation drawings?",
+              "tools_triggered": "recommend_scan_service",
+              "expected_behavior": "Recommends Scan-to-BIM or as-built documentation, gives the published starting price as a from price in SGD, and lists what Volumet needs to quote. Does not present the price as a quote."
+            },
+            {
+              "description": "Price a scanner rental",
+              "prompt": "What does a week of Lixel K2 rental with delivery cost in Singapore?",
+              "tools_triggered": "get_rental_price",
+              "expected_behavior": "Returns a priced breakdown in SGD excluding GST with rental, delivery and onboarding, and says the written quote follows an enquiry."
+            },
+            {
+              "description": "Compare two scanners",
+              "prompt": "Compare the Lixel K2 and the Leica BLK360 for a factory floor.",
+              "tools_triggered": "compare_scanners",
+              "expected_behavior": "Summarises the written comparison: quick answer, verdict by category, who each suits. Points to get_rental_price for prices."
+            },
+            {
+              "description": "Find a partner outside Singapore",
+              "prompt": "Who can do Scan-to-BIM for a building in Qatar?",
+              "tools_triggered": "find_global_partner",
+              "expected_behavior": "Lists partners covering Qatar or the Middle East with their services and profile pages, and says Volumet captures on site only in Singapore."
+            },
+            {
+              "description": "Send an enquiry after confirmation",
+              "prompt": "Send an enquiry to Volumet for scanning my office floor at 12 Example Street, Singapore, about 400 sqm, I am Jamie Tan, jamie@example.com, and please send it.",
+              "tools_triggered": "submit_enquiry",
+              "expected_behavior": "Confirms the details with the user, then calls submit_enquiry with user_confirmed true. Reports that the team replies by email within one working day and that nothing was booked or charged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What's the weather in Tokyo tomorrow?"
+            },
+            {
+              "description": "Buying a scanner",
+              "prompt": "Which laser scanner should I buy for under 5,000 dollars?"
+            },
+            {
+              "description": "Medical scanning",
+              "prompt": "Can you 3D scan my teeth for an aligner?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": ""
+      },
+      "publication": {
+        "release_notes": "First release: recommend a scanning service, price a scanner rental, compare scanners, find a partner abroad, plan a rental and send an enquiry. No sign-in needed."
+      }
+    }
+  }
+}

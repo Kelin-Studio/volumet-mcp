@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "volumet": {
+      "type": "http",
+      "url": "https://www.volumet.net/mcp"
+    }
+  }
+}

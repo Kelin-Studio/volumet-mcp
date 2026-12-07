@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.volumet/mcp",
+  "title": "Volumet",
+  "description": "3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore: recommend a service, price a rental, compare scanners, find a partner abroad, plan a rental, send an enquiry.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.volumet.net/developers",
+  "repository": {
+    "url": "https://github.com/Kelin-Studio/volumet-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.volumet.net/mcp"
+    }
+  ]
+}
