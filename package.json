@@ -1,10 +1,29 @@
 {
   "name": "volumet-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "type": "module",
   "private": true,
-  "description": "Volumet's remote MCP server for 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore. No sign-in.",
+  "description": "Volumet's remote MCP server for 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore, plus free local point cloud, IFC and SVY21 tools. No sign-in.",
   "homepage": "https://www.volumet.net/developers",
   "repository": "https://github.com/Kelin-Studio/volumet-mcp",
   "license": "MIT",
-  "author": "Kelin Studio <sales@volumet.net>"
+  "author": "Kelin Studio <sales@volumet.net>",
+  "bin": {
+    "volumet-mcp": "tools/server.js",
+    "volumet-tools": "tools/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "tools",
+    "!tools/test",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tools/test/",
+    "check": "npx -y -p typescript@5 tsc -p tools/tsconfig.json",
+    "start": "node tools/server.js"
+  }
 }
