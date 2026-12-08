@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "volumet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Volumet's 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore: pick the right service, price a rental, compare scanners, find a partner abroad, plan a rental and send an enquiry. Bundles the Volumet MCP server (remote, no sign-in) and four skills.",
   "author": {
     "name": "Kelin Studio Pte. Ltd.",
