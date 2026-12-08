@@ -1,6 +1,6 @@
 // Reader for ISO 10303-21 (STEP physical file) text, which IFC files use.
 
-/** @typedef {{ref: number} | {type: string, args: StepValue[]} | StepValue[] | string | number | null} StepValue */
+/** @typedef {any} StepValue A reference {ref}, a typed value {type, args}, a list, a string, a number or null. */
 
 /**
  * Split the file into statements, ignoring comments and semicolons inside strings.

@@ -3,7 +3,7 @@
   "name": "net.volumet/mcp",
   "title": "Volumet",
   "description": "3D laser scanning, Scan-to-BIM and LiDAR rental in Singapore: pick a service, price a rental.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://www.volumet.net/developers",
   "repository": {
     "url": "https://github.com/Kelin-Studio/volumet-mcp",

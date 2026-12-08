@@ -15,6 +15,17 @@ test("SVY21 origin maps to its false easting and northing", () => {
   assert.ok(Math.abs(northing - 38744.572) < 1e-6);
 });
 
+test("SVY21 matches PROJ (pyproj, EPSG:4326 to EPSG:3414) to under a millimetre", () => {
+  const cases = [
+    [1.2834, 103.8607, 31047.32639923869, 29537.38747048614],
+    [1.4043, 103.793, 23513.094997383945, 42905.9137282861],
+  ];
+  for (const [lat, lon, easting, northing] of cases) {
+    const got = toSvy21(lat, lon);
+    assert.ok(Math.abs(got.easting - easting) < 1e-3 && Math.abs(got.northing - northing) < 1e-3);
+  }
+});
+
 test("SVY21 round trip is accurate to a millimetre", () => {
   for (const [lat, lon] of [[1.2834, 103.8607], [1.4043, 103.793], [1.3521, 103.8198], [1.2494, 103.6303]]) {
     const { easting, northing } = toSvy21(lat, lon);

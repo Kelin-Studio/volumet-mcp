@@ -43,7 +43,10 @@ export default {
     },
     required: ["area_m2"],
   },
-  /** @param {Record<string, any>} args */
+  /**
+   * @param {Record<string, any>} args
+   * @returns {any}
+   */
   run(args) {
     const { area_m2, environment = "indoor", accuracy_mm, deliverable, scanner } = args;
     if (!(area_m2 > 0)) throw new Error("area_m2 must be greater than 0.");

@@ -1,6 +1,6 @@
 {
   "name": "volumet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Volumet 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore. Recommend a service, price a rental, compare scanners, find a partner abroad, send an enquiry. No sign-in.",
   "author": {
     "name": "Kelin Studio",
@@ -10,5 +10,21 @@
   "homepage": "https://www.volumet.net/developers",
   "repository": "https://github.com/Kelin-Studio/volumet-mcp",
   "license": "MIT",
-  "keywords": ["3d scanning", "lidar", "scan-to-bim", "bim", "point cloud", "corenet x", "singapore"]
+  "keywords": [
+    "3d scanning",
+    "lidar",
+    "scan-to-bim",
+    "bim",
+    "point cloud",
+    "corenet x",
+    "singapore"
+  ],
+  "mcpServers": {
+    "volumet-tools": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/tools/server.js"
+      ]
+    }
+  }
 }

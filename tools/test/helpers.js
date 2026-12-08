@@ -50,7 +50,7 @@ export function writeLas(path, points, { minor = 2, withCrs = false } = {}) {
     body.writeUInt16LE(100, at + 12);
     body.writeUInt8(p.returnNumber ?? 1, at + 14);
     body.writeUInt8(p.classification ?? 0, at + (modern ? 16 : 15));
-    if (!modern) body.writeUInt16LE(65535, at + 20);
+    if (!modern) for (let c = 0; c < 3; c++) body.writeUInt16LE(65535, at + 28 + c * 2); // format 3 colour
   });
   writeFileSync(path, Buffer.concat([header, vlr, body]));
 }

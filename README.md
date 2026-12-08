@@ -28,6 +28,7 @@ The hosted server is at **https://www.volumet.net/mcp**. No account and no API k
 | Gemini CLI | Extension command below. |
 | Cursor | Click the Cursor button above. Steps in [docs/cursor.md](docs/cursor.md). |
 | VS Code | Click the VS Code button above. |
+| Free local tools | `npx -y github:Kelin-Studio/volumet-mcp#release`, see [Free tools](#free-tools-run-locally-no-account). |
 | Cline and other MCP clients | Streamable HTTP, URL `https://www.volumet.net/mcp`. See [llms-install.md](llms-install.md) and [docs/other-clients.md](docs/other-clients.md). |
 
 Claude Code plugin (MCP server plus skills):
@@ -56,7 +57,27 @@ gemini extensions install https://github.com/Kelin-Studio/volumet-mcp --ref rele
 
 ## Free tools (run locally, no account)
 
-A local server that runs on your machine without calling Volumet is planned for the next release: point cloud and IFC checks, unit and coordinate converters, scan coverage and time estimates. Each tool will be a small typed module with tests, so an agent can read it, run it and rebuild it. Follow the [releases](https://github.com/Kelin-Studio/volumet-mcp/releases) page for it.
+These seven tools run on your machine. Your files are never uploaded, nothing calls Volumet, and no account is needed. They need Node 18 or newer.
+
+| Tool | What it does |
+|---|---|
+| `inspect_point_cloud` | Reads a LAS, LAZ or E57 file: point count, bounds, size, density, coordinate system, scans, warnings. |
+| `thin_point_cloud` | Makes a smaller LAS copy, one point per voxel or every Nth point. |
+| `convert_point_cloud` | Converts LAS to XYZ, CSV or PLY. |
+| `check_ifc` | Pre-submission hygiene check of an IFC model for CORENET X: schema, structure, units, SVY21 georeference, spaces, proxies, containment, duplicate IDs, SGPset property sets. Not an official validation. |
+| `plan_scan` | Estimates on-site time, point count and point spacing for an area, and suggests a scanner. Assumptions are listed and can be overridden. |
+| `convert_coordinates` | SVY21 (EPSG:3414) to and from WGS84. |
+| `convert_units` | Metric and imperial length, area and volume. |
+
+Add it to any MCP client that runs a local command:
+
+```bash
+npx -y github:Kelin-Studio/volumet-mcp#release
+```
+
+Claude Code: `claude mcp add volumet-tools -- npx -y github:Kelin-Studio/volumet-mcp#release`. The Claude Code plugin and the Gemini CLI extension start it for you. To call one tool from a shell: `node tools/cli.js convert_units '{"value":1000,"from":"ft2","to":"m2"}'`.
+
+Each tool is one file in [tools/](tools/) with a test in [tools/test/](tools/test/). How to run, test and rebuild them is in [AGENTS.md](AGENTS.md). The source is MIT and written from the public file format specifications.
 
 ## Hosted tools
 
@@ -98,7 +119,7 @@ Using the server is free. Volumet services and rentals are quoted by the team. R
 ## Versions and development
 
 - `main` is the working branch. `release` is the stable branch that the Claude Code marketplace and the Gemini CLI extension install from. Tagged versions are on the [releases](https://github.com/Kelin-Studio/volumet-mcp/releases) page.
-- The server itself runs inside the Volumet website, so this repo holds the plugin manifests, skills and docs. How to check and change them is in [AGENTS.md](AGENTS.md).
+- The hosted server runs inside the Volumet website. This repo holds the plugin manifests, skills, docs and the free local tools in `tools/`. How to check and change them is in [AGENTS.md](AGENTS.md).
 - Registry name: `net.volumet/mcp`. Server card: https://www.volumet.net/.well-known/mcp/server-card.json.
 
 ## Support and links

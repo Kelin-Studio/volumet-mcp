@@ -1,10 +1,16 @@
 {
   "name": "volumet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Volumet 3D laser scanning, Scan-to-BIM and LiDAR scanner rental in Singapore: recommend a service, price a rental, compare scanners, find a partner abroad, send an enquiry. No sign-in.",
   "mcpServers": {
     "volumet": {
       "httpUrl": "https://www.volumet.net/mcp"
+    },
+    "volumet-tools": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/tools/server.js"
+      ]
     }
   },
   "contextFileName": "GEMINI.md"

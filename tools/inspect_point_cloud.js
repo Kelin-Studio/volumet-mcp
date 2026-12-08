@@ -55,7 +55,10 @@ export default {
     },
     required: ["path"],
   },
-  /** @param {{path: string, read_points?: boolean}} args */
+  /**
+   * @param {{path: string, read_points?: boolean}} args
+   * @returns {any}
+   */
   run({ path, read_points = false }) {
     return extname(path).toLowerCase() === ".e57" ? { format: "E57", ...readE57(path) } : inspectLas(path, read_points);
   },

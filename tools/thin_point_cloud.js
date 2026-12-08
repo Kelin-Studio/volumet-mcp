@@ -16,6 +16,11 @@ function voxelSet() {
   };
 }
 
+/**
+ * @param {{voxel_size?: number, every_nth?: number}} options
+ * @param {ReturnType<typeof import("./lib/las.js").readLasHeader>} header
+ * @returns {(record: Buffer, index: number) => boolean}
+ */
 function chooser({ voxel_size, every_nth }, header) {
   if (every_nth !== undefined) {
     if (!Number.isInteger(every_nth) || every_nth < 2) throw new Error("every_nth must be a whole number of 2 or more.");
