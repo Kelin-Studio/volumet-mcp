@@ -15,6 +15,8 @@ Volumet is a Singapore 3D laser scanning company: scan-to-BIM, as-built surveys,
 
 The hosted server is at **https://www.volumet.net/mcp**. No account and no API key.
 
+<a href="https://glama.ai/mcp/servers/Kelin-Studio/volumet-mcp"><img width="380" height="200" src="https://glama.ai/mcp/servers/Kelin-Studio/volumet-mcp/badge" alt="Volumet MCP server on Glama" /></a>
+
 ## Install
 
 | App | How |
